@@ -33,9 +33,9 @@ export const urls = getEnvBaseUrls()
  * 默认上传配置
  */
 export const defaultUploadPayload = {
-	syscode: 'SCMSV5AT_app',
-	menupath: '/scmsv5at_app',
-	businesstype: 'scmsv5at_app',
+	syscode: 'app',
+	menupath: '/app',
+	businesstype: 'app',
 	validdate: '999',
-	describe: '供应链助手'
+	describe: 'uni-app 模板'
 }

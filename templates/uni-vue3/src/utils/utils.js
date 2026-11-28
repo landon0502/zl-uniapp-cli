@@ -319,9 +319,7 @@ export function formatMs(ms) {
 export function fullAssetsOssPath(path) {
 	if (!path) return path
 	return (
-		import.meta.env.VITE_ASSETS_OSS_BASEURL +
-		'/scmsv-assets' +
-		(path.startsWith('/') ? path : '/' + path)
+		import.meta.env.VITE_ASSETS_OSS_BASEURL + '/assets' + (path.startsWith('/') ? path : '/' + path)
 	)
 }
 /**

@@ -40,7 +40,7 @@ import props from './props.js'
 import iconUrl from '@/static/iconfont/iconfont.ttf'
 import iconfontjson from '@/static/iconfont/iconfont.json'
 
-const fontFamily = 'scmsiconfont'
+const fontFamily = 'iconfont'
 // #ifdef APP-NVUE
 // nvue通过weex的dom模块引入字体，相关文档地址如下：
 // https://weex.apache.org/zh/docs/modules/dom.html#addrule
@@ -180,7 +180,7 @@ $uv-icon-label-line-height: 1;
 /* #ifndef APP-NVUE */
 // 非nvue下加载字体
 @font-face {
-	font-family: 'scmsiconfont';
+	font-family: 'iconfont';
 	src: url('/static/iconfont/iconfont.ttf') format('truetype');
 }
 /* #endif */

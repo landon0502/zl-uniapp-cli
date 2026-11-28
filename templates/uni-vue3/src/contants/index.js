@@ -1,4 +1,4 @@
-export const APP_NAME = 'scmsv5_xcx'
+export const APP_NAME = 'my-app'
 /**
  * 是否为开发模式
  */

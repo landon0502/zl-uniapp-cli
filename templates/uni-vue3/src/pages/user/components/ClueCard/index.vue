@@ -9,7 +9,7 @@
 				<uv-grid-item>
 					<view class="flex-vertical items-center" @click="clickHander()">
 						<NIcon :name="clueIcon" :size="40" />
-						<text class="font-size-12px text-black line-height-20px">客户线索</text>
+						<text class="font-size-12px text-black line-height-20px">快捷入口</text>
 					</view>
 				</uv-grid-item>
 			</uv-grid>
@@ -28,7 +28,7 @@ const props = defineProps({
 
 const clickHander = () => {
 	router.to({
-		url: 'pages/purchaser/clues/index',
+		url: 'pages/index/index',
 		params: {
 			userId: props.userId
 		}

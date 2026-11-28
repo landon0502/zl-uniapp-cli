@@ -25,8 +25,10 @@ export default class Dau {
 	/** 获取客户端 IP */
 	async getIp() {
 		try {
+			const url = import.meta.env.VITE_APP_IP_URL
+			if (!url) return
 			const res = await uniPromisify('request')({
-				url: import.meta.env.VITE_APP_IP_URL,
+				url,
 				dataType: 'script'
 			})
 			if (res.statusCode === 200) {
@@ -41,10 +43,15 @@ export default class Dau {
 	async getIpInfo(ip) {
 		try {
 			if (!ip) return {}
-			if (ip.includes('.')) {
+			const isIPv4 = ip.includes('.')
+			const parseUrl = isIPv4
+				? import.meta.env.VITE_APP_IPV4_LOCATION_PARSE_URL
+				: import.meta.env.VITE_APP_IPV6_PARSE_URL
+			if (!parseUrl) return { ip }
+			if (isIPv4) {
 				// IPv4
 				const res = await uniPromisify('request')({
-					url: `${import.meta.env.VITE_APP_IPV4_LOCATION_PARSE_URL}?ip=${ip}`,
+					url: `${parseUrl}?ip=${ip}`,
 					method: 'GET',
 					timeout: 8000
 				})
@@ -58,7 +65,7 @@ export default class Dau {
 			}
 			// IPv6
 			const res = await uniPromisify('request')({
-				url: `${import.meta.env.VITE_APP_IPV6_PARSE_URL}?type=json&ip=${ip}`,
+				url: `${parseUrl}?type=json&ip=${ip}`,
 				method: 'GET',
 				timeout: 8000
 			})
@@ -75,6 +82,7 @@ export default class Dau {
 	/** 上报日活 */
 	async reportDailyActive() {
 		try {
+			if (!import.meta.env.VITE_APP_DAU_REPORT_URL) return
 			if (!this.shouldReportToday()) return
 			const ip = await this.getIp()
 			const { ipinfo } = await this.getIpInfo(ip)
@@ -101,7 +109,7 @@ export default class Dau {
 			extra: '', // 额外信息
 			oem: systemInfo.appName,
 			tel: '',
-			sign: 'zlnetwork.sispark',
+			sign: 'your-app-sign',
 			shopcode: '无',
 			shopname: '无'
 		}

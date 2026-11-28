@@ -3,7 +3,15 @@ import { plusRuntimeGetProperty } from '../sys'
 import { page, sys } from '@/uni_modules/uv-ui-tools/libs/function'
 import pageNameList from './pageName'
 import dayjs from 'dayjs'
-import { LOG_CONFIG, LOG_HOST, pointType, POINT_CHANNEL, logType, actionType } from './constant'
+import {
+	LOG_CONFIG,
+	LOG_HOST,
+	pointType,
+	POINT_CHANNEL,
+	logType,
+	actionType,
+	ANALYTICS_ENABLED
+} from './constant'
 import { isDev } from '@/contants'
 import { noop } from 'lodash'
 import Storage from '../Storage'
@@ -91,6 +99,7 @@ export default class AnalyticsTracker extends TrackConf {
 	 * 埋点
 	 */
 	async trackEvent({ eventname, eventcode, log_type, action, attributes = {} }) {
+		if (!ANALYTICS_ENABLED) return
 		const { id, username } = getApp().globalData.userinfo || {}
 		const sysInfo = await this.system.getSys()
 		const storage = new Storage()
@@ -119,7 +128,7 @@ export default class AnalyticsTracker extends TrackConf {
 			session_id: this.sessionid, //会话控制唯一id
 			eventname, // 表示事件名称
 			eventcode, // 表示事件code
-			log_type, // entry 新项目接入SDK (架构用，防止非中仑域名接入SDK) pv 页面访问 click 页面点击事件 api 接口请求 resource资源加载 js-error 控制台错误 pos-callback 硬件信息上报 pos-warn 硬件告警 business-point 个性化埋点
+			log_type, // entry 新项目接入SDK (架构用，防止非授权域名接入SDK) pv 页面访问 click 页面点击事件 api 接口请求 resource资源加载 js-error 控制台错误 pos-callback 硬件信息上报 pos-warn 硬件告警 business-point 个性化埋点
 			action, //sw表示加载页面[show]， ck表示点击[click]  , ex表示退出[exit]（杀进程、进入后台>30min、当前页面静止不操作时间>30min、登陆用户退出账号）in表示输入框[input]
 			longitude, //经度
 			latitude, //纬度
@@ -169,6 +178,7 @@ export default class AnalyticsTracker extends TrackConf {
 	 * 行为埋点
 	 */
 	async trackAction({ message = {} }) {
+		if (!ANALYTICS_ENABLED) return
 		const time = dayjs().format('YYYY-MM-DD HH:mm:ss')
 		const sysInfo = await this.system.getSys()
 		const info = {
@@ -181,10 +191,10 @@ export default class AnalyticsTracker extends TrackConf {
 			bptype: 'none',
 			system: import.meta.env.VITE_APP_PROJECT_CODE,
 			env: import.meta.env.VITE_REQUEST_ENV,
-			bpbuzcode: 'shopoperationlogrecord',
+			bpbuzcode: 'operationlogrecord',
 			t: dayjs().valueOf().toString(),
 			message: {
-				bpbuzcode: 'shopoperationlogrecord',
+				bpbuzcode: 'operationlogrecord',
 				ip: '',
 				source: '1',
 				channel: '2',
@@ -221,6 +231,9 @@ export default class AnalyticsTracker extends TrackConf {
 	 * @param {*} data
 	 */
 	async sendLogger(data) {
+		if (!ANALYTICS_ENABLED) return
+		const host = LOG_HOST[data.pointType]
+		if (!host) return
 		let url = getLogUrl(data.pointType, isDev ? 'dev' : 'pro')
 		let arr = []
 		if ([this.pointType.COMMON, this.pointType.DATA].includes(data.pointType)) {

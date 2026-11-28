@@ -22,7 +22,7 @@ function getProxy() {
 			changeOrigin: true,
 			pathRewrite: {}
 		},
-		'/zl': {
+		'/api': {
 			target: urls[env.VITE_REQUEST_ENV],
 			changeOrigin: true,
 			pathRewrite: {}

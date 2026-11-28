@@ -2,7 +2,7 @@
  * 获取oss token
  */
 export function fetchOssToken(params) {
-	return uni.$uv.http.post('/zl.bs.sc.oss.manage.common.postobjectpolicy.v5/1.0.0/action', params, {
+	return uni.$uv.http.post('/api/oss/token', params, {
 		custom: {
 			useMessage: true
 		}
@@ -63,13 +63,12 @@ export function getStreetsByDistrict({ districtCode }) {
  * 获取app更新详情
  */
 export function fetchUpgradeDetection(params) {
-	return uni.$uv.http.get('/zl.bs.chmsv5.yxAppManager.upgradeDetection.v5/1.0.0/action', {
+	return uni.$uv.http.get('/api/app/upgrade', {
 		params
 	})
 }
 
 /**
- * 获取当前运营平台的shopcode
+ * 获取当前业务代码
  */
-export const fetchCurrentShopCode = () =>
-	uni.$uv.http.post('/zl.bs.sc.web.getShopCode.v5/1.0.0/action')
+export const fetchCurrentShopCode = () => uni.$uv.http.post('/api/shop/code')

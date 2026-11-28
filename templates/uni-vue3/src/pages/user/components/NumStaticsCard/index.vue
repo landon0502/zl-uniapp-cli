@@ -18,8 +18,8 @@
 				</uv-grid>
 				<view class="mt-40rpx" v-if="props.showBtn">
 					<uv-button
-						text="去执行"
-						@click="router.tab({ url: 'pages/tasks/index' })"
+						text="查看详情"
+						@click="router.tab({ url: 'pages/index/index' })"
 						type="primary"
 						:custom-style="{
 							borderRadius: '8px',
@@ -47,15 +47,15 @@ const props = defineProps({
 const numStatics = computed(() => {
 	return [
 		{
-			name: '今日拜访',
+			name: '今日访问',
 			value: props.data?.visitednum || 0
 		},
 		{
-			name: '拜访下单',
+			name: '下单数量',
 			value: props.data?.ordernum || 0
 		},
 		{
-			name: '线索添加',
+			name: '新增记录',
 			value: props.data?.cluenum || 0
 		}
 	]

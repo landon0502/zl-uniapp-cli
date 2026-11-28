@@ -42,7 +42,7 @@ export default function useInitApp() {
 	const initUser = async () => {
 		try {
 			setLoading(true)
-			// 并行获取用户信息和当前店铺代码
+			// 并行获取用户信息和当前业务代码
 			await Promise.all([userStore.getUserInfo()])
 			// #ifdef APP
 			await nextTick()

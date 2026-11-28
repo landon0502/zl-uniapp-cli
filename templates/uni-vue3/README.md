@@ -1,6 +1,6 @@
-# 供应链助手 App
+# uni-app Vue3 基础模板
 
-基于 **Vue 3 + uni-app + Vite + Pinia + uv-ui + UnoCSS** 的供应链助手移动端项目，支持 H5、微信小程序、支付宝小程序、App 等多端运行。
+基于 **Vue 3 + uni-app + Vite + Pinia + uv-ui + UnoCSS** 的移动端项目模板，支持 H5、微信小程序、支付宝小程序、App 等多端运行。
 
 项目当前包含登录、首页、个人中心、图片裁剪等基础页面，以及请求封装、路由鉴权、环境切换、Mock、埋点、OSS 上传等基础设施。
 
@@ -56,12 +56,12 @@ app/
 ├── vitest.config.js
 └── src/
     ├── api/                      # 接口定义
-    │   ├── common.js             # OSS Token、高德地址/区域、App 升级、店铺编码
+    │   ├── common.js             # OSS Token、高德地址/区域、App 升级、业务编码
     │   ├── test.js               # 示例/测试接口
     │   └── user.js               # 登录、用户信息
     ├── assets/
     │   ├── images/               # 图标、空状态、背景图等
-    │   └── scmsastapp-logo.png
+    │   └── app-logo.png
     ├── auth/user.js              # isLogin（读取 Storage 中的 Authorization）
     ├── components/               # 业务组件，easycom 自动注册
     ├── composables/              # 组合式函数（Hooks）
@@ -208,8 +208,12 @@ npm run dev:mp-weixin
 | `VITE_ASSETS_OSS_BASEURL`                              | OSS 静态资源域名                                 |
 | `VITE_UPLOAD_URL`                                      | OSS 文件上传地址                                 |
 | `VITE_DEFAULT_YAPI_MOCK_ID`                            | 默认 YApi Mock 项目 ID                           |
-| `VITE_APP_DAU_REPORT_URL`                              | 日活上报地址                                     |
-| `VITE_APP_IP_URL`                                      | 客户端 IP 获取地址（默认 `https://jsonip.com/`） |
+| `VITE_APP_DAU_REPORT_URL`                              | 日活上报地址（留空则不上报）                     |
+| `VITE_APP_IP_URL`                                      | 客户端 IP 获取地址（留空则不请求）               |
+| `VITE_ANALYTICS_ENABLED`                               | 埋点上报开关，默认 `false`                       |
+| `VITE_ANALYTICS_LOG_HOST_1/2/3`                        | 日志服务地址（全埋点 / 行为 / 数据）             |
+| `VITE_ANALYTICS_LOG_PRO_1/2/3`                         | 日志项目名（生产）                               |
+| `VITE_ANALYTICS_LOG_DEV_1/2/3`                         | 日志项目名（开发）                               |
 | `VITE_APP_IPV4_LOCATION_PARSE_URL`                     | IPv4 归属地解析地址                              |
 | `VITE_APP_IPV6_PARSE_URL`                              | IPv6 解析地址                                    |
 | `VITE_AMAP_KEY`                                        | 高德地图 Key（H5/小程序地址解析）                |
@@ -311,7 +315,7 @@ uni.$uv.http（uv-ui 请求库）
 | 前缀                  | 目标                                      |
 | --------------------- | ----------------------------------------- |
 | `/mock`               | `VITE_REQUEST_BASEURL_YAPI`               |
-| `/zl`                 | `VITE_REQUEST_BASEURL_<VITE_REQUEST_ENV>` |
+| `/api`                | `VITE_REQUEST_BASEURL_<VITE_REQUEST_ENV>` |
 | `/v3/geocode/regeo`   | `VITE_REQUEST_BASEURL_MAP`                |
 | `/v3/config/district` | `VITE_REQUEST_BASEURL_MAP`                |
 
@@ -361,6 +365,8 @@ src/pages.json（自动生成，勿手改）
 - Mock 登录账号：手机号 `18300000000`，密码 `111111`（返回 `testtoken`）。
 
 ### 6.8 埋点与日活
+
+> 埋点与日活上报默认关闭，不会请求任何第三方接口。所有地址集中在 `.env`：需要接入时设置 `VITE_ANALYTICS_ENABLED = true`，并按需调整 `VITE_ANALYTICS_LOG_HOST_1/2/3` 与 `VITE_ANALYTICS_LOG_PRO/DEV_1/2/3`（当前保留的是模板原有配置）；日活上报还需配置 `VITE_APP_DAU_REPORT_URL` 等地址。
 
 | 模块     | 文件                                      | 说明                                             |
 | -------- | ----------------------------------------- | ------------------------------------------------ |
@@ -505,7 +511,7 @@ import { useRequest, useRouter, useToggle } from '@/composables'
 
 `src/pages/user/components/` 下另有预留的业务卡片组件：
 
-- `ClueCard`（客户线索入口）
+- `ClueCard`（快捷入口卡片）
 - `InviteCode`（邀请码）
 - `NumStaticsCard`（数量统计）
 - `TargetStatsCard`（目标达成）
@@ -549,7 +555,7 @@ export const pageMap = [
 
 ```js
 // src/api/order.js
-export const fetchOrderList = (params) => uni.$uv.http.post('/zl/order/list', params)
+export const fetchOrderList = (params) => uni.$uv.http.post('/api/order/list', params)
 
 // 第三方接口：返回原始响应
 export const fetchMapDetail = (params) =>
@@ -649,7 +655,7 @@ export default [/\/pages\/error\/.+/gi, '/pages/login/index', '/pages/order/prev
 
 ### Q: 请求 404 / 跨域？
 
-- H5 开发环境走 Vite 代理：业务接口前缀为 `/zl`（目标为当前环境地址），Mock 为 `/mock`，高德为 `/v3/*`。
+- H5 开发环境走 Vite 代理：业务接口前缀为 `/api`（目标为当前环境地址），Mock 为 `/mock`，高德为 `/v3/*`。
 - 如果新接口前缀不在代理表中，需在 `config/vite.dev.js` 的 `getProxy()` 中补充。
 - 生产环境不使用代理，直接请求 `.env` 中配置的 BaseURL。
 

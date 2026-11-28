@@ -1,24 +1,29 @@
+// 埋点上报开关：默认关闭，接入自己的日志服务后再开启
+export const ANALYTICS_ENABLED = import.meta.env.VITE_ANALYTICS_ENABLED === 'true'
+
+// 日志项目名，统一在 .env 中配置
 export const LOG_CONFIG = {
 	1: {
-		pro: 'zl-life-logger-pro',
-		dev: 'zl-life-logger'
+		pro: import.meta.env.VITE_ANALYTICS_LOG_PRO_1 || '',
+		dev: import.meta.env.VITE_ANALYTICS_LOG_DEV_1 || ''
 	},
 	2: {
-		pro: 'opration-log-pro',
-		dev: 'opration-log-test'
+		pro: import.meta.env.VITE_ANALYTICS_LOG_PRO_2 || '',
+		dev: import.meta.env.VITE_ANALYTICS_LOG_DEV_2 || ''
 	},
 	3: {
-		pro: 'pos-teminal-pro',
-		dev: 'pos-teminal-test'
+		pro: import.meta.env.VITE_ANALYTICS_LOG_PRO_3 || '',
+		dev: import.meta.env.VITE_ANALYTICS_LOG_DEV_3 || ''
 	}
 }
+// 日志服务地址，统一在 .env 中配置；留空时不会发起上报请求
 export const LOG_HOST = {
-	1: 'https://fp-zl-device.cn-shanghai.log.aliyuncs.com',
-	2: 'https://stableposv5-h5.cn-shanghai.log.aliyuncs.com',
-	3: 'https://pos-teminal-device.cn-shanghai.log.aliyuncs.com'
+	1: import.meta.env.VITE_ANALYTICS_LOG_HOST_1 || '',
+	2: import.meta.env.VITE_ANALYTICS_LOG_HOST_2 || '',
+	3: import.meta.env.VITE_ANALYTICS_LOG_HOST_3 || ''
 }
 
-export const POINT_CHANNEL = '2' //渠道字段，英文名称channel，渠道类型：收银机 ：1；APP :2；后台：3；微商城：4；智数罗盘：5
+export const POINT_CHANNEL = '2' //渠道字段，英文名称channel，渠道类型：APP :2
 /**
  * 埋点类型
  */
@@ -35,7 +40,7 @@ export const pointType = {
  * 日志类型
  */
 export const logType = {
-	/** entry 新项目接入SDK (架构用，防止非中仑域名接入SDK) */
+	/** entry 新项目接入SDK (架构用，防止非授权域名接入SDK) */
 	ENTRY: 'entry',
 	/** pv 页面访问 */
 	PV: 'pv',
